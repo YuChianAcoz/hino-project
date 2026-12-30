@@ -209,7 +209,8 @@ $(document).ready(function () {
     var years = getValidYears();
 
     years.forEach(function (year) {
-      if (year === latestYear) return;
+      // 依照系統實際年度判斷歷屆得獎者
+     if (year === new Date().getFullYear().toString()) return;
 
       var safeYear = isSafeYear(year) ? year : null;
 
@@ -220,7 +221,9 @@ $(document).ready(function () {
       $li.text(safeYear + " 微笑大使");
 
       $li.on("click", function () {
-        populateRoundSelector(safeYear);
+        var firstRound = getValidRounds(safeYear)[0];
+        populateRoundSelector(safeYear, firstRound);
+
         $menu.hide();
       });
 
