@@ -81,7 +81,7 @@ $(document).ready(function () {
       populateYearSelector(firstYear);
 
       //toDo: 因需求不按照正常季度，此處需看情況修改
-      populateQuarterSelector(firstYear, "Q3");
+      populateQuarterSelector(firstYear, "Q2");
     }
 
     $("#current").on("click", function () {
